@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Calendário</title>
+<style>
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    background: transparent;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .calendar {
+    width: 280px;
+    text-align: center;
+    color: #4f6f52; /* verde musgo */
+  }
+
+  .header {
+    font-weight: 600;
+    margin-bottom: 10px;
+    font-size: 15px;
+    letter-spacing: 0.3px;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 6px;
+    font-size: 13px;
+  }
+
+  .day-name {
+    opacity: 0.6;
+  }
+
+  .day {
+    padding: 6px 0;
+    border-radius: 8px;
+  }
+
+  .today {
+    background: #4f6f52;
+    color: #ffffff;
+    font-weight: 600;
+  }
+</style>
+</head>
+<body>
+
+<div class="calendar">
+  <div class="header" id="monthYear"></div>
+  <div class="grid" id="calendarGrid"></div>
+</div>
+
+<script>
+function renderCalendar() {
+  const now = new Date();
+  const year = now.getFullYear();
+  const month = now.getMonth();
+  const today = now.getDate();
+
+  const monthNames = [
+    "Janeiro","Fevereiro","Março","Abril","Maio","Junho",
+    "Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"
+  ];
+
+  document.getElementById("monthYear").textContent =
+    `${monthNames[month]} ${year}`;
+
+  const grid = document.getElementById("calendarGrid");
+  grid.innerHTML = "";
+
+  const dayNames = ["D","S","T","Q","Q","S","S"];
+  dayNames.forEach(d => {
+    const el = document.createElement("div");
+    el.textContent = d;
+    el.className = "day-name";
+    grid.appendChild(el);
+  });
+
+  const firstDay = new Date(year, month, 1).getDay();
+  const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+  for (let i = 0; i < firstDay; i++) {
+    grid.appendChild(document.createElement("div"));
+  }
+
+  for (let d = 1; d <= daysInMonth; d++) {
+    const el = document.createElement("div");
+    el.textContent = d;
+    el.className = "day";
+    if (d === today) el.classList.add("today");
+    grid.appendChild(el);
+  }
+}
+
+renderCalendar();
+setInterval(renderCalendar, 60 * 1000);
+</script>
+
+</body>
+</html>
